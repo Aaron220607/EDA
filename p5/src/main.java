@@ -40,7 +40,7 @@ public class main {
                         listaOpciones.removeFirst();
                         if(!listaOpciones.isEmpty()) {
                             if((distancia = Double.parseDouble(listaOpciones.getFirst()))>0) {
-                                vuelos.CreargrafoConecto(Double.parseDouble(listaOpciones.getFirst()));
+                                vuelos.CreargrafoConecto(distancia);
                                 System.out.print("negra ");
                             }else{
                                 System.out.println("Distacia debe de ser positivo");
