@@ -39,8 +39,12 @@ public class main {
                     try {
                         listaOpciones.removeFirst();
                         if(!listaOpciones.isEmpty()) {
-                            vuelos.CreargrafoConecto(Double.parseDouble(listaOpciones.getFirst()));
-                            System.out.print("negra ");
+                            if((distancia = Double.parseDouble(listaOpciones.getFirst()))>0) {
+                                vuelos.CreargrafoConecto(Double.parseDouble(listaOpciones.getFirst()));
+                                System.out.print("negra ");
+                            }else{
+                                System.out.println("Distacia debe de ser positivo");
+                            }
                         }else{
                             System.out.println("ERROR: USO c <distancia>");
                         }
