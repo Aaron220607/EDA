@@ -61,7 +61,7 @@ public class Migracion {
         return this.grafoVuelos;
     }
     public Graph<Escala,Tramo> getGrafoConexo(){
-        return this.grafoConexo
+        return this.grafoConexo;
     }
     public double getDistanciaKm(){
         double suma = 0;
