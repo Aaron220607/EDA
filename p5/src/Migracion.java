@@ -8,7 +8,7 @@ import java.util.List;
 public class Migracion {
     
     private Graph<Escala,Tramo> grafoVuelos;
-    private Graph<Escala,Tramo> grafoAdicional;
+    private Graph<Escala,Tramo> grafoConexo;
         
 
 
@@ -49,13 +49,19 @@ public class Migracion {
             ficheroTramo.cerrarFichero();
         }
         grafoVuelos=g;
-        grafoAdicional=null;
+        grafoConexo=null;
     }
-    public int getNumEscalas(){
-        return grafoVuelos.getN();
+    public int getNumEscalas(Graph<Escala,Tramo> grafo){
+        return grafo.getN();
     }
-    public int getNumTramos(){
-        return grafoVuelos.getM();
+    public int getNumTramos(Graph<Escala,Tramo> grafo){
+        return grafo.getM();
+    }
+    public Graph<Escala,Tramo> getGrafoVuelos(){
+        return this.grafoVuelos;
+    }
+    public Graph<Escala,Tramo> getGrafoConexo(){
+        return this.grafoConexo
     }
     public double getDistanciaKm(){
         double suma = 0;
@@ -101,7 +107,7 @@ public class Migracion {
                 }
             }
 
-        grafoAdicional = g;
+        grafoConexo = g;
     }
 
     public double calcularDistancia(Escala e1, Escala e2) {

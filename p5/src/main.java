@@ -13,8 +13,8 @@ public class main {
             "./data/vuelos_migracion_aves.csv");
 
             System.out.println("Datos cargados correctamente.");
-            System.out.println("Numero de Escalas: "+vuelo.getNumEscalas());
-            System.out.println("Numero de tramos: "+vuelo.getNumTramos());
+            System.out.println("Numero de Escalas: "+vuelo.getNumEscalas(vuelo.getGrafoVuelos()));
+            System.out.println("Numero de tramos: "+vuelo.getNumTramos(vuelo.getGrafoVuelos()));
             System.out.printf("Distancia media en km: %.2f\n",vuelo.getDistanciaKm());
             
         } catch (IOException e) {
@@ -25,7 +25,6 @@ public class main {
     public static void shellComandos(Migracion vuelos){
         boolean salir=false;
         String opcion;
-        double distancia;
         do{
             System.out.print("> ");
             opcion=teclado.nextLine();
@@ -36,22 +35,7 @@ public class main {
             }
             switch (listaOpciones.getFirst()) {
                 case "c":
-                    try {
-                        listaOpciones.removeFirst();
-                        if(!listaOpciones.isEmpty()) {
-                            if((distancia = Double.parseDouble(listaOpciones.getFirst()))>0) {
-                                vuelos.CreargrafoConecto(distancia);
-                                System.out.print("negra ");
-                            }else{
-                                System.out.println("Distacia debe de ser positivo");
-                            }
-                        }else{
-                            System.out.println("ERROR: USO c <distancia>");
-                        }
-                    }catch (NumberFormatException e){
-                        System.out.printf("Error %s debe ser un numero\n",listaOpciones.getFirst());
-                        listaOpciones.removeFirst();
-                    }
+                    opcionC(listaOpciones,vuelos);
                     break;
                 case "v":
 
@@ -67,5 +51,25 @@ public class main {
 
             
         }while(!salir);
+    }
+    public static void opcionC(List<String> listaOpciones,Migracion vuelos){
+        try {
+            double distancia;
+            listaOpciones.removeFirst();
+            if(!listaOpciones.isEmpty()) {
+                if((distancia = Double.parseDouble(listaOpciones.getFirst()))>0) {
+                    vuelos.CreargrafoConecto(distancia);
+                    System.out.println("Numero de Escalas: "+vuelos.getNumEscalas(vuelos.getGrafoConexo()));
+                    System.out.println("Numero de tramos: "+vuelos.getNumTramos(vuelos.getGrafoConexo()));
+                }else{
+                    System.out.println("Distacia debe de ser positivo");
+                }
+            }else{
+                System.out.println("ERROR: USO c <distancia>");
+            }
+        }catch (NumberFormatException e){
+            System.out.printf("Error %s debe ser un numero\n",listaOpciones.getFirst());
+            listaOpciones.removeFirst();
+        }
     }
 }
