@@ -1,3 +1,5 @@
+import graphsDS_ESI_UCLM_v2.Vertex;
+
 import java.io.IOException;
 import java.util.*;
 public class main {
@@ -30,6 +32,8 @@ public class main {
             opcion=teclado.nextLine();
             List <String> listaOpciones = new LinkedList<String>();
             StringTokenizer st = new StringTokenizer(opcion);
+            List<Vertex<Escala>> camino;
+            boolean direccion = false;
             while (st.hasMoreTokens()) {
                 listaOpciones.add(st.nextToken());
             }
@@ -38,12 +42,24 @@ public class main {
                     opcionC(listaOpciones,vuelos);
                     break;
                 case "v":
-
+                    if (listaOpciones.size() != 4) {
+                        System.out.println("Uso: v <origen> <destino> <n|s>");
+                    } else if (!listaOpciones.get(3).equalsIgnoreCase("n") && !listaOpciones.get(3).equalsIgnoreCase("s")) {
+                        System.out.println("Error la opciones posibles deben ser n o s");
+                    } else {
+                        direccion = listaOpciones.get(3).equalsIgnoreCase("s");
+                        try {
+                            camino = vuelos.buscarCamino(listaOpciones.get(1), listaOpciones.get(2), direccion);
+                        } catch (grafoConexoException e) {
+                            System.out.println(e.getMessage());
+                        } catch (IllegalArgumentException e) {
+                            System.out.println(e.getMessage());
+                        }
+                    }
                     break;
                 case "s":
                     salir=true;
                     break;
-
                 default:
                     System.out.println("opcion invalida ");
                     break;

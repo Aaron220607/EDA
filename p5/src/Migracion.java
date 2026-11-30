@@ -176,7 +176,6 @@ public class Migracion {
         return camino;
     }
 
-
     public Tramo buscarTramo(Graph<Escala,Tramo> grafo, Vertex<Escala> origen, Vertex<Escala> destino) {
         Iterator<Edge<Tramo>> aristas = grafo.incidentEdges(origen);
         Tramo aristaBuscar=null;
