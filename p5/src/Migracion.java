@@ -1,9 +1,7 @@
 import graphsDS_ESI_UCLM_v2.*;
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 public class Migracion {
     
@@ -21,7 +19,7 @@ public class Migracion {
             ficheroEscala.saltarLinea();
             while(!ficheroEscala.finDelFichero()){
                 Escala  escala = ficheroEscala.leerLinea(new LectorEscala());
-                Vertex<Escala> v = g.insertVertex(escala);
+                g.insertVertex(escala);
             }
             }catch (Exception e) {
                 
@@ -116,13 +114,75 @@ public class Migracion {
         double dLon = (e2.getLongitud() - e1.getLongitud()) * Math.cos(latm);
         return 111.32 * Math.sqrt(dLat * dLat + dLon * dLon);
     }
+    public List<Vertex<Escala>> buscarCamino(String idOrigen,String idDestino,boolean norteSur) throws grafoConexoException{
+        Queue<Vertex<Escala>> cola = new LinkedList<Vertex<Escala>>();
+        boolean destNoEnc = true;
+        Vertex<Escala> u = null;
+        Vertex<Escala> v = null;
+        Vertex<Escala> z = null;
+        Iterator<Edge<Tramo>> itE ;
+        Edge<Tramo> e;
+        Marca marca = null;
+        List<Vertex<Escala>> camino = new ArrayList<Vertex<Escala>>();
+        boolean avanza = false;
+        if(grafoConexo==null){
+            throw new grafoConexoException("ERROR, es posible que no se hay creado todavia el grafo con la conectivida");
+        }
+        Vertex<Escala> origen = grafoConexo.getVertex(idOrigen);
+        Vertex<Escala> destino = grafoConexo.getVertex(idDestino);
+        Iterator<Vertex<Escala>> todos = grafoConexo.getVertices();
+        if (origen == null || destino == null) {
+            throw new IllegalArgumentException("No existe alguna de las escalas indicadas");
+        }
+        while(todos.hasNext()){
+            Vertex<Escala> nodoReiniciar = todos.next();
+            Marca m = (Marca) nodoReiniciar.getDecorator();
+            m.reiniciar();
+        }
+        marca = (Marca) origen.getDecorator();
+        marca.setVisitado(true);
+        cola.add(origen);
+        destNoEnc = !origen.getID().equals(destino.getID());
+        while(!cola.isEmpty() && destNoEnc){
+            u = cola.poll();
+            itE = grafoConexo.incidentEdges(u);
+            while(itE.hasNext() && destNoEnc){
+                e = itE.next();
+                z = grafoConexo.opposite(u,e);
+                marca = (Marca) z.getDecorator();
+                if (norteSur) {
+                    avanza = z.getData().getLatitud() < u.getData().getLatitud();
+                } else {
+                    avanza = z.getData().getLatitud() > u.getData().getLatitud();
+                }
+                    if(!marca.isVisitado() && avanza){
+                    marca.setVisitado(true);
+                    marca.setAnterior(u);
+                    cola.add(z);
+                    destNoEnc = !(z.getData().equals(destino.getData()));
+                }
+            }
+        }
+        if (destNoEnc) {
+            camino = null;                                        // no hay camino
+        }else {
+            v = destino;
+            while (v != null) {
+                camino.addFirst(v);
+                marca = (Marca) v.getDecorator();
+                v = marca.getAnterior();
+            }
+        }
+        return camino;
+    }
+
 
     public Tramo buscarTramo(Graph<Escala,Tramo> grafo, Vertex<Escala> origen, Vertex<Escala> destino) {
         Iterator<Edge<Tramo>> aristas = grafo.incidentEdges(origen);
         Tramo aristaBuscar=null;
         while (aristas.hasNext()) {
             Edge<Tramo> arista = aristas.next();
-            if (grafo.opposite(origen, arista).getID() == destino.getID()) {
+            if (grafo.opposite(origen, arista).getID().equals( destino.getID())) {
                 aristaBuscar = arista.getData();
             }
         }
