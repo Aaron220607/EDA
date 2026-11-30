@@ -50,6 +50,7 @@ public class main {
                         direccion = listaOpciones.get(3).equalsIgnoreCase("s");
                         try {
                             camino = vuelos.buscarCamino(listaOpciones.get(1), listaOpciones.get(2), direccion);
+                            System.out.println(vuelos.mostrarCamino(camino));
                         } catch (grafoConexoException e) {
                             System.out.println(e.getMessage());
                         } catch (IllegalArgumentException e) {

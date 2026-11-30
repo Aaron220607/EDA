@@ -124,7 +124,7 @@ public class Migracion {
         Edge<Tramo> e;
         Marca marca = null;
         List<Vertex<Escala>> camino = new ArrayList<Vertex<Escala>>();
-        boolean avanza = false;
+        boolean avanza;
         if(grafoConexo==null){
             throw new grafoConexoException("ERROR, es posible que no se hay creado todavia el grafo con la conectivida");
         }
@@ -136,8 +136,7 @@ public class Migracion {
         }
         while(todos.hasNext()){
             Vertex<Escala> nodoReiniciar = todos.next();
-            Marca m = (Marca) nodoReiniciar.getDecorator();
-            m.reiniciar();
+            nodoReiniciar.setDecorator(new Marca(nodoReiniciar.getData()));
         }
         marca = (Marca) origen.getDecorator();
         marca.setVisitado(true);
@@ -175,7 +174,25 @@ public class Migracion {
         }
         return camino;
     }
-
+    public String mostrarCamino(List<Vertex<Escala>> camino){
+        Vertex<Escala> anterior;
+        Vertex<Escala> actual;
+        Tramo tramo;
+        String info = "";
+        if(camino==null){
+            info += "No existe dicho camino";
+        }else{
+            info += "Origen: "+camino.get(0).getData().getNombre()+"\n";
+            for(int i = 1;i<camino.size();i++){
+                anterior = camino.get(i-1);
+                actual = camino.get(i);
+                tramo = buscarTramo(grafoConexo,anterior,actual);
+                info +=  actual.getData().getNombre()+" distancia: "+tramo.getDistanciaKm()+"\n";
+            }
+            info += "Numero de escalas: " + camino.size();
+        }
+        return info;
+    }
     public Tramo buscarTramo(Graph<Escala,Tramo> grafo, Vertex<Escala> origen, Vertex<Escala> destino) {
         Iterator<Edge<Tramo>> aristas = grafo.incidentEdges(origen);
         Tramo aristaBuscar=null;
