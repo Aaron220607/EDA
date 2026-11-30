@@ -7,47 +7,67 @@ public class Migracion {
     
     private Graph<Escala,Tramo> grafoVuelos;
     private Graph<Escala,Tramo> grafoConexo;
-        
-
-
 
     public void cargar(String ficheroEscalas, String ficheroVuelos) throws IOException {
         Graph<Escala,Tramo> g = new TreeMapGraph<Escala, Tramo>();
-        FicheroSecuencial<Escala> ficheroEscala = new FicheroSecuencial<Escala>(ficheroEscalas,",");
-        FicheroSecuencial<Tramo> ficheroTramo = new FicheroSecuencial<Tramo>(ficheroVuelos,",");
-        try{
-            ficheroEscala.saltarLinea();
-            while(!ficheroEscala.finDelFichero()){
-                Escala  escala = ficheroEscala.leerLinea(new LectorEscala());
-                g.insertVertex(escala);
-            }
-            }catch (Exception e) {
-                
-                throw new IOException("Error al cargar las escalas", e);
-            }
-        finally {
-            ficheroEscala.cerrarFichero();
-        }
-        try{
-            ficheroTramo.saltarLinea();
-            while (!ficheroTramo.finDelFichero()) {
-                Tramo tramo =ficheroTramo.leerLinea(new LectorTramo());
-                Vertex<Escala> origen=g.getVertex(String.valueOf(tramo.getIdOrigen()));
-                Vertex<Escala> destino=g.getVertex(String.valueOf(tramo.getIdDestino()));
-                if (origen != null && destino != null && !g.areAdjacent(origen, destino)) {
-                    Edge<Tramo> arista = g.insertEdge(origen, destino,tramo);
-        
+        Scanner sc = null;
+        String linea;
+        String[] campos;
+
+        // ---------- escalas: id,nombre,pais,lat,lon,tipo ----------
+        try {
+            sc = new Scanner(new File(ficheroEscalas));
+            sc.nextLine();                                   // cabecera
+            while (sc.hasNextLine()) {
+                linea = sc.nextLine();
+                if (!linea.isEmpty()) {
+                    campos = linea.split(",");
+                    Escala escala = new Escala(Integer.parseInt(campos[0].trim()),
+                            campos[1].trim(),
+                            campos[2].trim(),
+                            Double.parseDouble(campos[3].trim()),
+                            Double.parseDouble(campos[4].trim()),
+                            Rol.valueOf(campos[5].trim().toUpperCase()));
+                    g.insertVertex(escala);
                 }
-                
             }
-            }catch (Exception e) {
-                
-                throw new IOException("Error al cargar los tramos", e);
-            }finally {
-            ficheroTramo.cerrarFichero();
+        } catch (RuntimeException e) {
+            throw new IOException("Error al cargar las escalas", e);
+        } finally {
+            if (sc != null) sc.close();
         }
-        grafoVuelos=g;
-        grafoConexo=null;
+
+        // ---------- tramos: id_origen,nombre,id_destino,nombre,distancia,riesgo,prob_exito,capacidad ----------
+        try {
+            sc = new Scanner(new File(ficheroVuelos));
+            sc.nextLine();                                   // cabecera
+            while (sc.hasNextLine()) {
+                linea = sc.nextLine();
+                if (!linea.isEmpty()) {
+                    campos = linea.split(",");
+                    // se ignoran los nombres (campos 1 y 3) y la capacidad (campo 7)
+                    int idOrigen = Integer.parseInt(campos[0].trim());
+                    int idDestino = Integer.parseInt(campos[2].trim());
+                    double distancia = Double.parseDouble(campos[4].trim());
+                    double probFracaso = Double.parseDouble(campos[5].trim());
+                    double probExito = Double.parseDouble(campos[6].trim());
+                    Tramo tramo = new Tramo(idOrigen, idDestino, distancia, probExito, probFracaso);
+
+                    Vertex<Escala> origen = g.getVertex(String.valueOf(idOrigen));
+                    Vertex<Escala> destino = g.getVertex(String.valueOf(idDestino));
+                    if (origen != null && destino != null && !g.areAdjacent(origen, destino)) {
+                        g.insertEdge(origen, destino, tramo);
+                    }
+                }
+            }
+        } catch (RuntimeException e) {
+            throw new IOException("Error al cargar los tramos", e);
+        } finally {
+            if (sc != null) sc.close();
+        }
+
+        grafoVuelos = g;
+        grafoConexo = null;
     }
     public int getNumEscalas(Graph<Escala,Tramo> grafo){
         return grafo.getN();
@@ -114,7 +134,7 @@ public class Migracion {
         double dLon = (e2.getLongitud() - e1.getLongitud()) * Math.cos(latm);
         return 111.32 * Math.sqrt(dLat * dLat + dLon * dLon);
     }
-    public List<Vertex<Escala>> buscarCamino(String idOrigen,String idDestino,boolean norteSur) throws grafoConexoException{
+    public Stack<Vertex<Escala>> buscarCamino(String idOrigen, String idDestino, boolean norteSur) throws grafoConexoException{
         Queue<Vertex<Escala>> cola = new LinkedList<Vertex<Escala>>();
         boolean destNoEnc = true;
         Vertex<Escala> u = null;
@@ -123,7 +143,7 @@ public class Migracion {
         Iterator<Edge<Tramo>> itE ;
         Edge<Tramo> e;
         Marca marca = null;
-        List<Vertex<Escala>> camino = new ArrayList<Vertex<Escala>>();
+        Stack<Vertex<Escala>> camino = new Stack<>();
         boolean avanza;
         if(grafoConexo==null){
             throw new grafoConexoException("ERROR, es posible que no se hay creado todavia el grafo con la conectivida");
@@ -167,25 +187,28 @@ public class Migracion {
         }else {
             v = destino;
             while (v != null) {
-                camino.addFirst(v);
+                camino.push(v);
                 marca = (Marca) v.getDecorator();
                 v = marca.getAnterior();
             }
         }
         return camino;
     }
-    public String mostrarCamino(List<Vertex<Escala>> camino){
+    public String mostrarCamino(Stack<Vertex<Escala>> camino){
         Vertex<Escala> anterior;
         Vertex<Escala> actual;
         Tramo tramo;
+        double total;
         String info = "";
         if(camino==null){
             info += "No existe dicho camino";
         }else{
-            info += "Origen: "+camino.get(0).getData().getNombre()+"\n";
-            for(int i = 1;i<camino.size();i++){
-                anterior = camino.get(i-1);
-                actual = camino.get(i);
+            total = camino.size();
+            actual = camino.pop();
+            info += "Origen: "+actual.getData().getNombre()+"\n";
+            for(int i = 1;i<total;i++){
+                anterior = actual;
+                actual = camino.pop();
                 tramo = buscarTramo(grafoConexo,anterior,actual);
                 info +=  actual.getData().getNombre()+" distancia: "+tramo.getDistanciaKm()+"\n";
             }
