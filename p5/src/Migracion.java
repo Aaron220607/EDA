@@ -183,7 +183,7 @@ public class Migracion {
             }
         }
         if (destNoEnc) {
-            camino = null;                                        // no hay camino
+            camino = null;
         }else {
             v = destino;
             while (v != null) {
