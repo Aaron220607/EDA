@@ -194,6 +194,19 @@ public class Migracion {
         }
         return camino;
     }
+    public Stack<Vertex<Escala>> caminoParadas(String idOrigen, String idDestino) throws ParadaOPasoExecption{
+        Vertex<Escala> origen = grafoConexo.getVertex(idOrigen);
+        Vertex<Escala> destino = grafoConexo.getVertex(idDestino);
+        Stack<Vertex<Escala>> pilaBFS = new Stack<>();
+        if(!esParadOPaso(origen)){
+            throw new ParadaOPasoExecption("El nodo origen no es parada o paso");
+        }
+        if(!esParadOPaso(destino)){
+            throw new ParadaOPasoExecption("El nodo destino no es parada o paso");
+        }
+        pilaBFS = buscarCamino(idOrigen,idDestino,true);
+        return pilaBFS;
+    }
     public String mostrarCamino(Stack<Vertex<Escala>> camino){
         Vertex<Escala> anterior;
         Vertex<Escala> actual;
@@ -226,5 +239,9 @@ public class Migracion {
             }
         }
         return aristaBuscar;
+    }
+    public boolean esParadOPaso(Vertex<Escala> nodo){
+        Rol rolNodo =  nodo.getData().getRol();
+        return (rolNodo != Rol.CRIA_EUROPA && rolNodo != Rol.INVERNADA_AFRICA);
     }
 }
