@@ -134,7 +134,7 @@ public class Migracion {
         double dLon = (e2.getLongitud() - e1.getLongitud()) * Math.cos(latm);
         return 111.32 * Math.sqrt(dLat * dLat + dLon * dLon);
     }
-    public Stack<Vertex<Escala>> buscarCamino(String idOrigen, String idDestino, boolean norteSur) throws grafoConexoException{
+    public Stack<Vertex<Escala>> buscarCamino(String idOrigen, String idDestino, boolean norteSur,boolean parada) throws grafoConexoException{
         Queue<Vertex<Escala>> cola = new LinkedList<Vertex<Escala>>();
         boolean destNoEnc = true;
         Vertex<Escala> u = null;
@@ -169,11 +169,15 @@ public class Migracion {
                 e = itE.next();
                 z = grafoConexo.opposite(u,e);
                 marca = (Marca) z.getDecorator();
+                if(parada){
+                    avanza = esParadOPaso(z)&&e.getData().getDistanciaKm()<=500;
+                }else{
                 if (norteSur) {
                     avanza = z.getData().getLatitud() < u.getData().getLatitud();
                 } else {
                     avanza = z.getData().getLatitud() > u.getData().getLatitud();
                 }
+            }
                     if(!marca.isVisitado() && avanza){
                     marca.setVisitado(true);
                     marca.setAnterior(u);
@@ -204,7 +208,7 @@ public class Migracion {
         if(!esParadOPaso(destino)){
             throw new ParadaOPasoExecption("El nodo destino no es parada o paso");
         }
-        pilaBFS = buscarCamino(idOrigen,idDestino,true);
+        pilaBFS = buscarCamino(idOrigen,idDestino,true,true);
         return pilaBFS;
     }
     public String mostrarCamino(Stack<Vertex<Escala>> camino){

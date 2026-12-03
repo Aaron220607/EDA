@@ -43,7 +43,27 @@ public class main {
                     opcionV(listaOpciones,vuelos);
                     break;
                 case "s":
-                    salir=true;
+                    if(listaOpciones.size()==1){
+                        salir=true;
+                    }else{
+                        try{
+                            if(listaOpciones.size()==3){
+                            Stack<Vertex<Escala>> camino ;
+                                camino = vuelos.caminoParadas(listaOpciones.get(1),listaOpciones.get(2));
+                                System.out.println(vuelos.mostrarCamino(camino));
+                            }else{
+                                System.out.println("Error: Uso s <origen> <destino>");
+                            }
+
+                        }catch(NumberFormatException e){
+                            System.out.println("debe ser un numero");
+                        }catch(grafoConexoException e){
+                            System.out.println(e.getMessage());
+                        }catch(ParadaOPasoExecption e){
+                            System.out.println(e.getMessage());
+                        }
+                    }
+                    
                     break;
                 default:
                     System.out.println("opcion invalida ");
@@ -83,7 +103,7 @@ public class main {
         } else {
             direccion = listaOpciones.get(3).equalsIgnoreCase("s");
             try {
-                camino = vuelos.buscarCamino(listaOpciones.get(1), listaOpciones.get(2), direccion);
+                camino = vuelos.buscarCamino(listaOpciones.get(1), listaOpciones.get(2), direccion,false);
                 System.out.println(vuelos.mostrarCamino(camino));
             } catch (grafoConexoException e) {
                 System.out.println(e.getMessage());
