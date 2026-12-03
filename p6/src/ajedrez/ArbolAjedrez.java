@@ -35,10 +35,8 @@ public class ArbolAjedrez {
      * @param tableroInicial Estado inicial del tablero cargado desde el FEN.
      */
     public ArbolAjedrez(Board tableroInicial) {
-        // TODO 1: Inicializar el atributo 'arbol' instanciando un nuevo GenTree<EstadoPosicion>.
-        // A continuación, crear el EstadoPosicion inicial (usando tableroInicial.clone() y null
-        // como movimiento previo, ya que es la posición de partida) e insertarlo como raíz
-        // del árbol mediante el método addRoot(...).
+        this.arbol=new GenTree<EstadoPosicion>();
+        arbol.addRoot(new EstadoPosicion(tableroInicial.clone(),null));
     }
 
     /**
@@ -81,13 +79,9 @@ public class ArbolAjedrez {
                     // o si juegan las blancas y el movimiento realizado da jaque al rey rival.
                     if (!jueganBlancas || nuevoBoard.isKingAttacked()) {
                         EstadoPosicion nuevoEstado = new EstadoPosicion(nuevoBoard, move);
-
-                        // TODO 2: Crear un nuevo nodo de árbol general (NodeGenTree<EstadoPosicion>)
-                        // que contenga 'nuevoEstado'.
-                        // Insertar dicho nodo como hijo de 'nodo' utilizando la sobrecarga eficiente O(1):
-                        // arbol.addChild(nodoPadre, nodoHijo).
-                        // Finalmente, realizar la llamada recursiva a expandirNodo(...) incrementando
-                        // la profundidad actual en 1.
+                        NodeGenTree<EstadoPosicion> nodoHijo= new NodeGenTree<>(nuevoEstado);
+                        arbol.addChild(nodo,nodoHijo);
+                        expandirNodo(nodoHijo,profActual+1,profMax);
                     }
                 }
             }
@@ -116,10 +110,13 @@ public class ArbolAjedrez {
      */
     private int contarNodosRecursivo(NodeGenTree<EstadoPosicion> nodo) {
         int totalNodos = 0;
-
-        // TODO 3a: Implementar el conteo recursivo de nodos manteniendo un único return al final.
-        // Pista: Si 'nodo' no es null, inicializa totalNodos a 1 (el propio nodo) y suma
-        // recursivamente el número de nodos de todos sus hijos usando nodo.getChildren().
+        if(nodo!=null){
+            totalNodos = 1;
+            Iterator<NodeGenTree<EstadoPosicion>> itv = nodo.getChildren();
+            while(itv !=null && itv.hasNext()){
+                totalNodos = totalNodos + contarHojasRecursivo(itv.next());
+            }
+        }
 
         return totalNodos;
     }
