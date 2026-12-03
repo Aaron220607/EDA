@@ -229,7 +229,7 @@ public class Migracion {
                 tramo = buscarTramo(grafoConexo,anterior,actual);
                 info +=  actual.getData().getNombre()+" distancia: "+tramo.getDistanciaKm()+"\n";
             }
-            info += "Numero de escalas: " + camino.size();
+            info += "Numero de escalas: " + total;
         }
         return info;
     }
