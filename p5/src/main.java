@@ -2,7 +2,7 @@ import graphsDS_ESI_UCLM_v2.Vertex;
 
 import java.io.IOException;
 import java.util.*;
-public class main {
+public class Main{
     static final Scanner teclado=new Scanner(System.in);
     public static void main(String[] args) {
 
