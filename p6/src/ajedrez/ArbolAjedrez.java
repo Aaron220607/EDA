@@ -195,6 +195,11 @@ public class ArbolAjedrez {
                 boolean jueganBlancas = board.getSideToMove().name().equals("WHITE");
 
                 if (jueganBlancas) {
+                    List<EstadoPosicion> varianteMasCorta = null;
+                    Move mejorMovimientoBlanco = null;
+                    while(hijos.hasNext()){
+                        resultado = minimaxMate(hijos.next());
+                    }
                     // =========================================================================
                     // TODO 4a: TURNO DE LAS BLANCAS (NODO OR - Búsqueda del mate más rápido)
                     // =========================================================================
