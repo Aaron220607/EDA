@@ -23,7 +23,6 @@ public class Main {
      */
     public static void main(String[] args) throws InterruptedException {
         System.out.println("=== Práctica 5: Búsqueda de Mate Forzado (Minimax) ===");
-
         // 1. Configuración del tablero inicial (FEN del Mate de la Coz)
         String fenInicial = "r5k1/p1p3pp/1p6/6N1/8/qPQP4/P1P2PPP/6K1 w - - 1 2";
         Board board = new Board();

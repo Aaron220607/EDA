@@ -145,10 +145,16 @@ public class ArbolAjedrez {
     private int contarHojasRecursivo(NodeGenTree<EstadoPosicion> nodo) {
         int totalHojas = 0;
 
-        // TODO 3b: Implementar el conteo recursivo de hojas manteniendo un único return al final.
-        // Pista: Si 'nodo' no es null, obtén su iterador de hijos con nodo.getChildren().
-        // Si el iterador es null o !hijos.hasNext(), entonces es una hoja (totalHojas = 1).
-        // En caso contrario (else), acumula recursivamente las hojas de todos sus hijos.
+        if(nodo!=null){
+            Iterator<NodeGenTree<EstadoPosicion>> hijos = nodo.getChildren();
+            if(hijos == null || !hijos.hasNext()){
+                totalHojas = 1;
+            }else{
+                while(hijos.hasNext()){
+                    totalHojas += contarNodosRecursivo(hijos.next());
+                }
+            }
+        }
 
         return totalHojas;
     }
@@ -195,49 +201,40 @@ public class ArbolAjedrez {
                 boolean jueganBlancas = board.getSideToMove().name().equals("WHITE");
 
                 if (jueganBlancas) {
-                    List<EstadoPosicion> varianteMasCorta = null;
+                    List<Move> varianteMasCorta = null;
                     Move mejorMovimientoBlanco = null;
-                    while(hijos.hasNext()){
-                        resultado = minimaxMate(hijos.next());
+                    while(hijos.hasNext()) {
+                        NodeGenTree<EstadoPosicion> hijo = hijos.next();
+                        List<Move> secuencia = minimaxMate(hijo);
+                        if (secuencia != null && (varianteMasCorta == null || secuencia.size() < varianteMasCorta.size())) {
+                            varianteMasCorta = secuencia;
+                            mejorMovimientoBlanco = hijo.getElement().getMove();
+                        }
                     }
-                    // =========================================================================
-                    // TODO 4a: TURNO DE LAS BLANCAS (NODO OR - Búsqueda del mate más rápido)
-                    // =========================================================================
-                    // Las blancas eligen jugada: les basta con que AL MENOS UN hijo conduzca a mate (!= null).
-                    // Entre todos los hijos que devuelvan una secuencia válida, deben elegir la MÁS CORTA
-                    // (menor secuencia.size()).
-                    //
-                    // Pasos sugeridos:
-                    // 1. Declarar variables para guardar 'varianteMasCorta' (List<Move> = null) y
-                    //    'mejorMovimientoBlanco' (Move = null).
-                    // 2. Recorrer todos los hijos con while (hijos.hasNext()):
-                    //      - Llamar recursivamente a minimaxMate(hijo).
-                    //      - Si el resultado != null y (varianteMasCorta == null || secuencia.size() < varianteMasCorta.size()):
-                    //          actualizar varianteMasCorta y guardar hijo.getElement().getMove().
-                    // 3. Al salir del bucle, si varianteMasCorta != null:
-                    //      - Insertar mejorMovimientoBlanco al principio (varianteMasCorta.add(0, mejorMovimientoBlanco)).
-                    //      - Asignar resultado = varianteMasCorta.
+                    if (varianteMasCorta != null) {
+                        varianteMasCorta.add(0, mejorMovimientoBlanco);
+                        resultado = varianteMasCorta;
+                    }
 
                 } else {
-                    // =========================================================================
-                    // TODO 4b: TURNO DE LAS NEGRAS (NODO AND - Defensa de mayor resistencia)
-                    // =========================================================================
-                    // Las negras intentan sobrevivir: si encuentran AL MENOS UN hijo que devuelva null,
-                    // tienen escapatoria y las blancas NO pueden forzar el mate desde este nodo.
-                    // Si TODOS los hijos acaban en mate, las negras elegirán la línea MÁS LARGA
-                    // (mayor secuencia.size()) para retrasar su derrota el máximo número de turnos.
-                    //
-                    // Pasos sugeridos (manteniendo la estructura sin break ni return anticipado):
-                    // 1. Declarar 'varianteMasLarga' (List<Move> = null), 'mejorMovimientoNegro' (Move = null)
-                    //    y una bandera booleana 'hayEscapatoria = false'.
-                    // 2. Recorrer los hijos con while (hijos.hasNext() && !hayEscapatoria):
-                    //      - Llamar recursivamente a minimaxMate(hijo).
-                    //      - Si secuencia == null -> activar hayEscapatoria = true.
-                    //      - En caso contrario (else if), si varianteMasLarga == null || secuencia.size() > varianteMasLarga.size():
-                    //          actualizar varianteMasLarga y guardar hijo.getElement().getMove().
-                    // 3. Al salir del bucle, si (!hayEscapatoria && varianteMasLarga != null):
-                    //      - Insertar mejorMovimientoNegro al principio (varianteMasLarga.add(0, mejorMovimientoNegro)).
-                    //      - Asignar resultado = varianteMasLarga.
+                    List<Move> varianteMasLarga = null;
+                    Move mejorMovimientoNegro = null;
+                    boolean hayEscapatoria = false;
+                    while (hijos.hasNext() && !hayEscapatoria) {
+                        NodeGenTree<EstadoPosicion> hijo = hijos.next();
+                        List<Move> secuencia = minimaxMate(hijo);
+                        if (secuencia == null) {
+                            hayEscapatoria = true;
+                        } else if (varianteMasLarga == null
+                                || secuencia.size() > varianteMasLarga.size()) {
+                            varianteMasLarga = secuencia;
+                            mejorMovimientoNegro = hijo.getElement().getMove();
+                        }
+                    }
+                    if (!hayEscapatoria && varianteMasLarga != null) {
+                        varianteMasLarga.add(0, mejorMovimientoNegro);
+                        resultado = varianteMasLarga;
+                    }
 
                 }
             }
