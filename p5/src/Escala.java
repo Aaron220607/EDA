@@ -1,3 +1,12 @@
+/*********************************************************************
+*
+* Class Name: Escala
+* Author/s name: ABA_BD2_01
+* Class description: Clase con la que se crea y definen los atributos de una escala en el grafo.
+*
+**********************************************************************
+*/
+
 import graphsDS_ESI_UCLM_v2.*;
 
 public class Escala implements Identity {

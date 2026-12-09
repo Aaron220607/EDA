@@ -1,3 +1,12 @@
+/*********************************************************************
+*
+* Class Name: Migracion
+* Author/s name: ABA_BD2_01
+* Class description: Clase que contiene la logística con la que el codigo funciona.
+*
+**********************************************************************
+*/
+
 import graphsDS_ESI_UCLM_v2.*;
 
 import java.io.*;

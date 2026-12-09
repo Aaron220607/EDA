@@ -1,3 +1,12 @@
+/*********************************************************************
+*
+* Class Name: Tramo
+* Author/s name: ABA_BD2_01
+* Class description: Clase con la que se crean y definen los atributos de un tramo en el grafo
+*
+**********************************************************************
+*/
+
 import graphsDS_ESI_UCLM_v2.Identity;
 
 public class Tramo implements Identity {

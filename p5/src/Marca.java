@@ -1,3 +1,12 @@
+/*********************************************************************
+*
+* Class Name: Marca
+* Author/s name: ABA_BD2_01
+* Class description: Clase con la que se crean y definen 
+*
+**********************************************************************
+*/
+
 import graphsDS_ESI_UCLM_v2.*;
 
 public class Marca extends Decorator<Escala>{

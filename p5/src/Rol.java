@@ -1,3 +1,12 @@
+/*********************************************************************
+*
+* Class Name: Rol
+* Author/s name: ABA_BD2_01
+* Class description:
+*
+**********************************************************************
+*/
+
 public enum Rol {
         CRIA_EUROPA,
         PARADA_OCCIDENTAL,
