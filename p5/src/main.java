@@ -2,7 +2,7 @@
 *
 * Class Name: Main
 * Author/s name: ABA_BD2_01
-* Class description: Clase main sobre la que se ejecuta el código
+* Class description: Clase main sobre la que se ejecuta el programa
 *
 **********************************************************************
 */

@@ -2,7 +2,7 @@
 *
 * Class Name: ParadaOPasoException
 * Author/s name: ABA_BD2_01
-* Class description:
+* Class description: Excepcion personalizada que salta 
 *
 **********************************************************************
 */

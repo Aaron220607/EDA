@@ -10,14 +10,14 @@
 import graphsDS_ESI_UCLM_v2.*;
 
 public class Escala implements Identity {
-    private int id;
-    private String nombre;
-    private String pais;
-    private double latitud;
-    private double longitud;
-    private Rol rol;
+    private int id; // Identificador de la escala
+    private String nombre; // Nombre de la escala 
+    private String pais; // Pais de la escala
+    private double latitud; // Latitud de la escala 
+    private double longitud; // Longitud de la escala
+    private Rol rol; // Rol de la escala
 
-    public Escala( int id,String nombre, String pais, double latitud, double longitud, Rol rol) {
+    public Escala( int id,String nombre, String pais, double latitud, double longitud, Rol rol) { // Constructor de la clase 
         this.nombre = nombre;
         this.id = id;
         this.pais = pais;

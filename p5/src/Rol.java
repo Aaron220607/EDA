@@ -2,7 +2,7 @@
 *
 * Class Name: Rol
 * Author/s name: ABA_BD2_01
-* Class description:
+* Class description: Clase que representa los diferentes tipos de roles
 *
 **********************************************************************
 */

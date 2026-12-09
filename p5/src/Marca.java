@@ -12,7 +12,7 @@ import graphsDS_ESI_UCLM_v2.*;
 public class Marca extends Decorator<Escala>{
     private boolean visitado;
     private Vertex<Escala> anterior;
-    public Marca(Escala escala){
+    public Marca(Escala escala){ // Constructor de la clase
         super(escala);
         visitado=false;
         anterior = null;

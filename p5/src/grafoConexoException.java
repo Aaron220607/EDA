@@ -2,7 +2,7 @@
 *
 * Class Name: grafoConexoException
 * Author/s name: ABA_BD2_01
-* Class description: Excepcion personalizada que salta cuando 
+* Class description: Excepcion personalizada que salta si 
 *
 **********************************************************************
 */
