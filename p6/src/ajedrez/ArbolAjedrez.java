@@ -34,6 +34,17 @@ public class ArbolAjedrez {
      * 
      * @param tableroInicial Estado inicial del tablero cargado desde el FEN.
      */
+
+/**********************************************************************
+* Method name: ArbolAjedrez
+*
+* Description of the Method:
+* Constructor que inicializa un arbol general de estados de ajedrez
+* e inserta como nodo raiz una copia del tablero inicial, sin asociarle
+* ningun movimiento previo.
+*
+* Calling arguments: Board tableroInicial
+**********************************************************************/
     public ArbolAjedrez(Board tableroInicial) {
         this.arbol=new GenTree<EstadoPosicion>();
         arbol.addRoot(new EstadoPosicion(tableroInicial.clone(),null));
@@ -79,9 +90,9 @@ public class ArbolAjedrez {
                     // o si juegan las blancas y el movimiento realizado da jaque al rey rival.
                     if (!jueganBlancas || nuevoBoard.isKingAttacked()) {
                         EstadoPosicion nuevoEstado = new EstadoPosicion(nuevoBoard, move);
-                        NodeGenTree<EstadoPosicion> nodoHijo= new NodeGenTree<>(nuevoEstado);
-                        arbol.addChild(nodo,nodoHijo);
-                        expandirNodo(nodoHijo,profActual+1,profMax);
+                        NodeGenTree<EstadoPosicion> nodoHijo= new NodeGenTree<>(nuevoEstado); // Se crea un nuevo nodo que almacena el estado generado.
+                        arbol.addChild(nodo,nodoHijo); // Se inserta el nuevo nodo como hijo del nodo actual.
+                        expandirNodo(nodoHijo,profActual+1,profMax); // Se realiza una llamada recursiva para expandir el nodo hijo, aumentando en una unidad la profundidad actual.
                     }
                 }
             }
@@ -108,6 +119,18 @@ public class ArbolAjedrez {
      * @param nodo Raíz del subárbol a contabilizar.
      * @return Número de nodos en el subárbol.
      */
+
+/**********************************************************************
+* Method name: contarNodosRecursivo
+*
+* Description of the Method:
+* Metodo recursivo cuyo objetivo es calcular el numero total de
+* nodos de un subarbol. Si el nodo recibido no es nulo, se
+* contabiliza el propio nodo y se recorren sus hijos para
+* acumular el resultado de las llamadas recursivas.
+*
+* Calling arguments: NodeGenTree<EstadoPosicion> nodo
+**********************************************************************/
     private int contarNodosRecursivo(NodeGenTree<EstadoPosicion> nodo) {
         int totalNodos = 0;
         if(nodo!=null){
@@ -142,6 +165,18 @@ public class ArbolAjedrez {
      * @param nodo Raíz del subárbol a inspeccionar.
      * @return Número de hojas en el subárbol.
      */
+
+/**********************************************************************
+* Method name: contarHojasRecursivo
+*
+* Description of the Method:
+* Metodo recursivo cuyo objetivo es calcular el numero de hojas
+* de un subarbol. Si el nodo no tiene hijos, se contabiliza como
+* una hoja. En caso contrario, se recorren sus descendientes
+* mediante llamadas recursivas para acumular el resultado.
+*
+* Calling arguments: NodeGenTree<EstadoPosicion> nodo
+**********************************************************************/
     private int contarHojasRecursivo(NodeGenTree<EstadoPosicion> nodo) {
         int totalHojas = 0;
 
@@ -201,37 +236,40 @@ public class ArbolAjedrez {
                 boolean jueganBlancas = board.getSideToMove().name().equals("WHITE");
 
                 if (jueganBlancas) {
-                    List<Move> varianteMasCorta = null;
+                    List<Move> varianteMasCorta = null;  // Se inicializan las variables que almacenaran la secuencia mas corta y el movimiento blanco asociado a ella
                     Move mejorMovimientoBlanco = null;
-                    while(hijos.hasNext()) {
+                    
+                    while(hijos.hasNext()) { // Se recorren todos los nodos hijos del nodo actual
                         NodeGenTree<EstadoPosicion> hijo = hijos.next();
-                        List<Move> secuencia = minimaxMate(hijo);
-                        if (secuencia != null && (varianteMasCorta == null || secuencia.size() < varianteMasCorta.size())) {
+                        List<Move> secuencia = minimaxMate(hijo); // Se evalua recursivamente si desde el nodo hijo existe una secuencia que permita alcanzar el mate
+                        if (secuencia != null && (varianteMasCorta == null || secuencia.size() < varianteMasCorta.size())) { // En el caso en el que existiese una secuencia más corta que la almacenada, se actualiza
                             varianteMasCorta = secuencia;
                             mejorMovimientoBlanco = hijo.getElement().getMove();
                         }
                     }
-                    if (varianteMasCorta != null) {
+                    if (varianteMasCorta != null) { // Si se ha encontrado una secuencia valida, se añade al pricipio el movimiento blanco que permite alcanzarlo y se almacena como resultado
                         varianteMasCorta.add(0, mejorMovimientoBlanco);
                         resultado = varianteMasCorta;
                     }
 
                 } else {
-                    List<Move> varianteMasLarga = null;
+                    List<Move> varianteMasLarga = null; // Se inicializan las variables que almacenaran la secuencia mas larga, el movimiento negro asociado y la existencia de una posible escapatoria
                     Move mejorMovimientoNegro = null;
                     boolean hayEscapatoria = false;
-                    while (hijos.hasNext() && !hayEscapatoria) {
+
+                    while (hijos.hasNext() && !hayEscapatoria) {  // Se recorren los nodos hijos mientras queden movimientos por evaluar y no se haya encontrado una escapatoria
                         NodeGenTree<EstadoPosicion> hijo = hijos.next();
-                        List<Move> secuencia = minimaxMate(hijo);
-                        if (secuencia == null) {
+
+                        List<Move> secuencia = minimaxMate(hijo);  // Se evalua recursivamente el resultado de cada posible movimiento de las negras
+                        if (secuencia == null) {// Si la secuencia es nula, las negras disponen de un movimiento que permite evitar el mate forzado
                             hayEscapatoria = true;
                         } else if (varianteMasLarga == null
-                                || secuencia.size() > varianteMasLarga.size()) {
+                                || secuencia.size() > varianteMasLarga.size()) { // Si no existe una escapatoria, se selecciona la secuencia que permita retrasar mas el jaque mate
                             varianteMasLarga = secuencia;
                             mejorMovimientoNegro = hijo.getElement().getMove();
                         }
                     }
-                    if (!hayEscapatoria && varianteMasLarga != null) {
+                    if (!hayEscapatoria && varianteMasLarga != null) { // Si no se ha encontrado ninguna escapatoria, se añade al principio de la secuencia el movimiento negro elegido y se almacena la variante mas larga como resultado
                         varianteMasLarga.add(0, mejorMovimientoNegro);
                         resultado = varianteMasLarga;
                     }
