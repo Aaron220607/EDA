@@ -16,10 +16,7 @@ public class Marca extends Decorator<Escala>{
 /**********************************************************************
 * Method name: Marca
 *
-* Description of the Method:
-* Constructor que crea un decorador asociado a una escala,
-* inicializando su estado como no visitado y su vertice
-* anterior como nulo.
+* Description of the Method: Constructor que crea un decorador asociado a una escala, inicializando su estado como no visitado y su vertice anterior como nulo
 *
 * Calling arguments: Escala escala
 **********************************************************************/
@@ -33,10 +30,7 @@ public class Marca extends Decorator<Escala>{
 /**********************************************************************
 * Method name: reiniciar
 *
-* Description of the Method:
-* Restablece los atributos del decorador a su estado inicial,
-* indicando que el vertice no ha sido visitado y eliminando
-* la referencia a su vertice anterior.
+* Description of the Method: Restablece los atributos del decorador a su estado inicial
 *
 * Calling arguments: void
 **********************************************************************/

@@ -20,12 +20,8 @@ public class Migracion {
 /**********************************************************************
 * Method name: cargar
 *
-* Description of the Method:
-* Carga los datos de las escalas y los tramos desde dos
-* ficheros CSV, insertando las escalas como vertices y los
-* tramos validos como aristas del grafo de vuelos.
-* Una vez cargados los datos, almacena el grafo generado e
-* inicializa el grafo de conectividad como nulo.
+* Description of the Method: Carga los datos de las escalas y los tramos desde dos ficheros CSV, insertando las escalas como vertices y los tramos validos como aristas del grafo de vuelos
+* Una vez cargados los datos, almacena el grafo generado e inicializa el grafo de conectividad como nulo
 *
 * Calling arguments: String ficheroEscalas, String ficheroVuelos
 **********************************************************************/
@@ -94,9 +90,7 @@ public class Migracion {
 /**********************************************************************
 * Method name: getNumEscalas
 *
-* Description of the Method:
-* Obtiene el numero total de escalas existentes en un grafo
-* mediante la consulta de su numero de vertices.
+* Description of the Method: Obtiene el numero total de escalas existentes consultando el numero de vertices
 *
 * Calling arguments: Graph<Escala,Tramo> grafo
 **********************************************************************/
@@ -107,9 +101,7 @@ public class Migracion {
 /**********************************************************************
 * Method name: getNumTramos
 *
-* Description of the Method:
-* Obtiene el numero total de tramos existentes en un grafo
-* mediante la consulta de su numero de aristas.
+* Description of the Method: Obtiene el numero total de tramos existentes mediante la consulta de su numero de aristas
 *
 * Calling arguments: Graph<Escala,Tramo> grafo
 **********************************************************************/
@@ -126,11 +118,8 @@ public class Migracion {
 /**********************************************************************
 * Method name: getDistanciaKm
 *
-* Description of the Method:
-* Calcula la distancia media en kilometros de los tramos del
-* grafo de vuelos, sumando las distancias de todas sus aristas
-* y dividiendo el resultado entre el numero total de tramos.
-* Si el grafo no contiene tramos, devuelve cero.
+* Description of the Method: Calcula la distancia media en kilometros de los tramos del grafo de vuelos, sumando las distancias de todas sus aristas y dividiendo el resultado entre el numero total de tramos
+* Si el grafo no contiene tramos, devuelve cero
 *
 * Calling arguments: void
 **********************************************************************/
@@ -152,13 +141,8 @@ public class Migracion {
 /**********************************************************************
 * Method name: CreargrafoConecto
 *
-* Description of the Method:
-* Crea un grafo de conectividad a partir de las escalas del
-* grafo de vuelos, calculando la distancia entre cada pareja
-* de escalas.
-* Se inserta un tramo cuando la distancia es menor o igual
-* a la distancia maxima indicada y no existe un tramo previo
-* o su probabilidad de exito es mayor o igual al 95%.
+* Description of the Method: Crea un grafo de conectividad a partir de las escalas del grafo de vuelos, calculando la distancia entre cada pareja de escalas
+* Se inserta un tramo cuando la distancia es menor o igual a la distancia maxima indicada y no existe un tramo previo o su probabilidad de exito es mayor o igual al 95%
 *
 * Calling arguments: double n
 **********************************************************************/
@@ -197,11 +181,7 @@ public class Migracion {
 /**********************************************************************
 * Method name: calcularDistancia
 *
-* Description of the Method:
-* Calcula la distancia geografica aproximada en kilometros
-* entre dos escalas a partir de sus coordenadas geograficas,
-* teniendo en cuenta sus diferencias de latitud y longitud
-* y realizando una correccion mediante la latitud media.
+* Description of the Method: Calcula la distancia aproximada en kilometros entre dos escalas a partir de sus coordenadas.
 *
 * Calling arguments: Escala e1, Escala e2
 **********************************************************************/
@@ -215,16 +195,10 @@ public class Migracion {
 /**********************************************************************
 * Method name: buscarCamino
 *
-* Description of the Method:
-* Busca un camino entre dos escalas del grafo de conectividad
-* mediante un algoritmo de busqueda en anchura (BFS).
-* Utiliza una cola para recorrer los vertices y un decorador
-* para almacenar los vertices visitados y sus predecesores.
-* La busqueda puede realizarse siguiendo una direccion
-* geografica o limitando el recorrido a escalas de parada
-* o paso mediante tramos de hasta 500 kilometros.
-* Devuelve una pila con el camino encontrado o null si
-* no existe un camino valido.
+* Description of the Method: Busca un camino entre dos escalas del grafo de conectividad mediante BFS
+* Utiliza una cola para recorrer los vertices y un decorador para almacenar los vertices visitados y los anteriores
+* La busqueda puede realizarse siguiendo una direccion geografica o limitando el recorrido a escalas de parada o paso mediante tramos de hasta 500 kilometros
+* Devuelve una pila con el camino encontrado o null si no existe un camino valido
 *
 * Calling arguments: String idOrigen, String idDestino, boolean norteSur, boolean parada
 **********************************************************************/
@@ -296,13 +270,8 @@ public class Migracion {
 /**********************************************************************
 * Method name: caminoParadas
 *
-* Description of the Method:
-* Comprueba que las escalas de origen y destino sean de
-* parada o paso, lanzando una excepcion personalizada si
-* alguna de ellas no cumple esta condicion.
-* Realiza una busqueda en anchura para obtener un camino
-* formado por escalas de parada o paso y tramos cuya
-* distancia no supere los 500 kilometros.
+* Description of the Method: Comprueba que las escalas de origen y destino sean de parada o paso, lanzando una excepcion si alguna de ellas no cumple esta condicion
+* Realiza una busqueda en anchura para obtener un camino formado por escalas de parada o paso y tramos cuya distancia no supere los 500 kilometros
 *
 * Calling arguments: String idOrigen, String idDestino
 **********************************************************************/
@@ -323,14 +292,9 @@ public class Migracion {
 /**********************************************************************
 * Method name: mostrarCamino
 *
-* Description of the Method:
-* Genera una cadena de texto con la informacion del camino
-* encontrado, mostrando la escala de origen, las siguientes
-* escalas, la distancia de cada tramo y el numero total
-* de escalas del recorrido.
-* Extrae los vertices de la pila hasta vaciarla.
-* Si el camino es nulo, devuelve un mensaje indicando
-* que no existe dicho camino.
+* Description of the Method: Genera una cadena de texto con la informacion del camino encontrado, mostrando la escala de origen, las siguientes escalas, la distancia de cada tramo y el numero total de escalas del recorrido
+* Extrae los vertices de la pila hasta vaciarla
+* Si el camino es nulo, devuelve un mensaje indicando que no existe camino
 *
 * Calling arguments: Stack<Vertex<Escala>> camino
 **********************************************************************/
@@ -360,11 +324,8 @@ public class Migracion {
 /**********************************************************************
 * Method name: buscarTramo
 *
-* Description of the Method:
-* Busca el tramo que conecta dos vertices de un grafo,
-* recorriendo las aristas incidentes en el vertice de origen
-* y comprobando si alguna de ellas conecta con el destino.
-* Devuelve el tramo encontrado o null si no existe.
+* Description of the Method: Busca el tramo que conecta dos vertices recorriendo las aristas incidentes en el vertice de origen y comprobando si alguna de ellas conecta con el destino
+* Devuelve el tramo encontrado o null si no existe
 *
 * Calling arguments: Graph<Escala,Tramo> grafo, Vertex<Escala> origen, Vertex<Escala> destino
 **********************************************************************/
@@ -383,12 +344,8 @@ public class Migracion {
 /**********************************************************************
 * Method name: esParadOPaso
 *
-* Description of the Method:
-* Comprueba si una escala tiene un rol correspondiente a
-* una parada o paso, verificando que su rol no sea de
-* cria en Europa ni de invernada en Africa.
-* Devuelve true si cumple la condicion y false en caso
-* contrario.
+* Description of the Method: Comprueba si una escala tiene un rol de parada o paso, verificando que su rol no sea de cria en Europa ni de invernada en Africa
+* Devuelve true si cumple la condicion y false en caso contrario
 *
 * Calling arguments: Vertex<Escala> nodo
 **********************************************************************/

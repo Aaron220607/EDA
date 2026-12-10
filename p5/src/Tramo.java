@@ -19,11 +19,7 @@ public class Tramo implements Identity {
 /**********************************************************************
 * Method name: Tramo
 *
-* Description of the Method:
-* Constructor que crea un tramo entre dos escalas,
-* inicializando los identificadores de origen y destino,
-* la distancia y las probabilidades de exito y fracaso
-* asociadas al desplazamiento.
+* Description of the Method: Constructor que crea un tramo entre dos escalas, inicializando los diferentes atributos de la misma
 *
 * Calling arguments: int idOrigen, int idDestino, double distanciaKm, double probExito, double probFracaso
 **********************************************************************/
@@ -38,12 +34,8 @@ public class Tramo implements Identity {
 /**********************************************************************
 * Method name: Tramo
 *
-* Description of the Method:
-* Constructor que crea un tramo entre dos escalas,
-* inicializando unicamente los identificadores de origen
-* y destino y la distancia que existe entre ambas.
-* Las probabilidades de exito y fracaso conservan su valor
-* inicial por defecto.
+* Description of the Method: Constructor que crea un tramo entre dos escalas, inicializando unicamente los identificadores de origen y destino y la distancia que existe entre ambas
+* Las probabilidades de exito y fracaso son las mismas
 *
 * Calling arguments: int idOrigen, int idDestino, double distanciaKm
 **********************************************************************/

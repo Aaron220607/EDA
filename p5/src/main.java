@@ -15,7 +15,7 @@ public class Main{
     static final Scanner teclado=new Scanner(System.in);
     public static void main(String[] args) {
 
-        Migracion vuelo = new Migracion();
+        Migracion vuelo = new Migracion(); // creacion del objeto de tipo Migracion
 
         try {
             System.out.println("Iniciando carga de datos...");
@@ -37,11 +37,8 @@ public class Main{
 /**********************************************************************
 * Method name: shellComandos
 *
-* Description of the Method:
-* Gestiona la interfaz de comandos del programa, leyendo e
-* interpretando las opciones introducidas por el usuario.
-* Permite crear el grafo de conectividad, buscar caminos entre
-* escalas y finalizar la ejecucion del programa.
+* Description of the Method: Metodo que gestiona el menú de opciones del programa, leyendo e interpretando las opciones introducidas por el usuario
+* 
 *
 * Calling arguments: Migracion vuelos
 **********************************************************************/
@@ -98,11 +95,8 @@ public class Main{
 /**********************************************************************
 * Method name: opcionC
 *
-* Description of the Method:
-* Gestiona la opcion c introducida por el usuario, comprobando
-* que la distancia proporcionada sea numerica y positiva.
-* Si es valida, crea el grafo de conectividad y muestra el
-* numero de escalas y tramos que contiene.
+* Description of the Method: Metodo que gestiona la opcion c introducida por el usuario, comprobando que la distancia sea positiva y que el valor sea un dato numerico
+* Si es valida, crea el grafo de conectividad y muestra el numero de escalas y tramos que contiene
 *
 * Calling arguments: List<String> listaOpciones, Migracion vuelos
 **********************************************************************/
@@ -130,11 +124,8 @@ public class Main{
 /**********************************************************************
 * Method name: opcionV
 *
-* Description of the Method:
-* Gestiona la opcion v introducida por el usuario, comprobando
-* que los argumentos y la direccion de vuelo sean validos.
-* Busca un camino entre las escalas de origen y destino en
-* la direccion indicada y muestra el resultado obtenido.
+* Description of the Method: Metodo que gestiona la opcion v introducida por el usuario, comprobando que los argumentos y la direccion de vuelo sean validos
+* Busca un camino entre las escalas de origen y destino en la direccion indicada y muestra el resultado obtenido
 *
 * Calling arguments: List<String> listaOpciones, Migracion vuelos
 **********************************************************************/

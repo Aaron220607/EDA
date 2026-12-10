@@ -20,9 +20,7 @@ public class Escala implements Identity {
 /**********************************************************************
 * Method name: Escala
 *
-* Description of the Method:
-* Constructor que crea una escala e inicializa sus atributos con
-* los valores recibidos como argumentos.
+* Description of the Method: Constructor que crea una escala e inicializa sus atributos
 *
 * Calling arguments: int id, String nombre, String pais, double latitud, double longitud, Rol rol
 **********************************************************************/
