@@ -17,7 +17,16 @@ public class Escala implements Identity {
     private double longitud; // Longitud de la escala
     private Rol rol; // Rol de la escala
 
-    public Escala( int id,String nombre, String pais, double latitud, double longitud, Rol rol) { // Constructor de la clase 
+/**********************************************************************
+* Method name: Escala
+*
+* Description of the Method:
+* Constructor que crea una escala e inicializa sus atributos con
+* los valores recibidos como argumentos.
+*
+* Calling arguments: int id, String nombre, String pais, double latitud, double longitud, Rol rol
+**********************************************************************/
+    public Escala( int id,String nombre, String pais, double latitud, double longitud, Rol rol) { 
         this.nombre = nombre;
         this.id = id;
         this.pais = pais;

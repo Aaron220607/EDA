@@ -33,6 +33,18 @@ public class Main{
         }
         shellComandos(vuelo);
     }
+  
+/**********************************************************************
+* Method name: shellComandos
+*
+* Description of the Method:
+* Gestiona la interfaz de comandos del programa, leyendo e
+* interpretando las opciones introducidas por el usuario.
+* Permite crear el grafo de conectividad, buscar caminos entre
+* escalas y finalizar la ejecucion del programa.
+*
+* Calling arguments: Migracion vuelos
+**********************************************************************/
     public static void shellComandos(Migracion vuelos){
         boolean salir=false;
         String opcion;
@@ -82,6 +94,18 @@ public class Main{
             
         }while(!salir);
     }
+   
+/**********************************************************************
+* Method name: opcionC
+*
+* Description of the Method:
+* Gestiona la opcion c introducida por el usuario, comprobando
+* que la distancia proporcionada sea numerica y positiva.
+* Si es valida, crea el grafo de conectividad y muestra el
+* numero de escalas y tramos que contiene.
+*
+* Calling arguments: List<String> listaOpciones, Migracion vuelos
+**********************************************************************/
     public static void opcionC(List<String> listaOpciones,Migracion vuelos){
         try {
             double distancia;
@@ -102,6 +126,18 @@ public class Main{
             listaOpciones.removeFirst();
         }
     }
+  
+/**********************************************************************
+* Method name: opcionV
+*
+* Description of the Method:
+* Gestiona la opcion v introducida por el usuario, comprobando
+* que los argumentos y la direccion de vuelo sean validos.
+* Busca un camino entre las escalas de origen y destino en
+* la direccion indicada y muestra el resultado obtenido.
+*
+* Calling arguments: List<String> listaOpciones, Migracion vuelos
+**********************************************************************/
     public static void opcionV(List<String> listaOpciones,Migracion vuelos){
         boolean direccion;
         Stack<Vertex<Escala>> camino;

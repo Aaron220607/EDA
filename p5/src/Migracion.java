@@ -17,6 +17,18 @@ public class Migracion {
     private Graph<Escala,Tramo> grafoVuelos;
     private Graph<Escala,Tramo> grafoConexo;
 
+/**********************************************************************
+* Method name: cargar
+*
+* Description of the Method:
+* Carga los datos de las escalas y los tramos desde dos
+* ficheros CSV, insertando las escalas como vertices y los
+* tramos validos como aristas del grafo de vuelos.
+* Una vez cargados los datos, almacena el grafo generado e
+* inicializa el grafo de conectividad como nulo.
+*
+* Calling arguments: String ficheroEscalas, String ficheroVuelos
+**********************************************************************/
     public void cargar(String ficheroEscalas, String ficheroVuelos) throws IOException {
         Graph<Escala,Tramo> g = new TreeMapGraph<Escala, Tramo>();
         Scanner sc = null;
@@ -78,9 +90,29 @@ public class Migracion {
         grafoVuelos = g;
         grafoConexo = null;
     }
+
+/**********************************************************************
+* Method name: getNumEscalas
+*
+* Description of the Method:
+* Obtiene el numero total de escalas existentes en un grafo
+* mediante la consulta de su numero de vertices.
+*
+* Calling arguments: Graph<Escala,Tramo> grafo
+**********************************************************************/
     public int getNumEscalas(Graph<Escala,Tramo> grafo){
         return grafo.getN();
     }
+
+/**********************************************************************
+* Method name: getNumTramos
+*
+* Description of the Method:
+* Obtiene el numero total de tramos existentes en un grafo
+* mediante la consulta de su numero de aristas.
+*
+* Calling arguments: Graph<Escala,Tramo> grafo
+**********************************************************************/
     public int getNumTramos(Graph<Escala,Tramo> grafo){
         return grafo.getM();
     }
@@ -90,6 +122,18 @@ public class Migracion {
     public Graph<Escala,Tramo> getGrafoConexo(){
         return this.grafoConexo;
     }
+
+/**********************************************************************
+* Method name: getDistanciaKm
+*
+* Description of the Method:
+* Calcula la distancia media en kilometros de los tramos del
+* grafo de vuelos, sumando las distancias de todas sus aristas
+* y dividiendo el resultado entre el numero total de tramos.
+* Si el grafo no contiene tramos, devuelve cero.
+*
+* Calling arguments: void
+**********************************************************************/
     public double getDistanciaKm(){
         double suma = 0;
         double resultado = 0;
@@ -105,6 +149,19 @@ public class Migracion {
     return  resultado;
     }
 
+/**********************************************************************
+* Method name: CreargrafoConecto
+*
+* Description of the Method:
+* Crea un grafo de conectividad a partir de las escalas del
+* grafo de vuelos, calculando la distancia entre cada pareja
+* de escalas.
+* Se inserta un tramo cuando la distancia es menor o igual
+* a la distancia maxima indicada y no existe un tramo previo
+* o su probabilidad de exito es mayor o igual al 95%.
+*
+* Calling arguments: double n
+**********************************************************************/
     public void CreargrafoConecto(double n) {
 
         Graph<Escala, Tramo> g = new TreeMapGraph<>();
@@ -137,12 +194,40 @@ public class Migracion {
         grafoConexo = g;
     }
 
+/**********************************************************************
+* Method name: calcularDistancia
+*
+* Description of the Method:
+* Calcula la distancia geografica aproximada en kilometros
+* entre dos escalas a partir de sus coordenadas geograficas,
+* teniendo en cuenta sus diferencias de latitud y longitud
+* y realizando una correccion mediante la latitud media.
+*
+* Calling arguments: Escala e1, Escala e2
+**********************************************************************/
     public double calcularDistancia(Escala e1, Escala e2) {
         double latm = Math.toRadians((e1.getLatitud() + e2.getLatitud()) / 2.0);
         double dLat = e2.getLatitud() - e1.getLatitud();
         double dLon = (e2.getLongitud() - e1.getLongitud()) * Math.cos(latm);
         return 111.32 * Math.sqrt(dLat * dLat + dLon * dLon);
     }
+ 
+/**********************************************************************
+* Method name: buscarCamino
+*
+* Description of the Method:
+* Busca un camino entre dos escalas del grafo de conectividad
+* mediante un algoritmo de busqueda en anchura (BFS).
+* Utiliza una cola para recorrer los vertices y un decorador
+* para almacenar los vertices visitados y sus predecesores.
+* La busqueda puede realizarse siguiendo una direccion
+* geografica o limitando el recorrido a escalas de parada
+* o paso mediante tramos de hasta 500 kilometros.
+* Devuelve una pila con el camino encontrado o null si
+* no existe un camino valido.
+*
+* Calling arguments: String idOrigen, String idDestino, boolean norteSur, boolean parada
+**********************************************************************/
     public Stack<Vertex<Escala>> buscarCamino(String idOrigen, String idDestino, boolean norteSur,boolean parada) throws grafoConexoException{
         Queue<Vertex<Escala>> cola = new LinkedList<Vertex<Escala>>();
         boolean destNoEnc = true;
@@ -207,6 +292,20 @@ public class Migracion {
         }
         return camino;
     }
+    
+/**********************************************************************
+* Method name: caminoParadas
+*
+* Description of the Method:
+* Comprueba que las escalas de origen y destino sean de
+* parada o paso, lanzando una excepcion personalizada si
+* alguna de ellas no cumple esta condicion.
+* Realiza una busqueda en anchura para obtener un camino
+* formado por escalas de parada o paso y tramos cuya
+* distancia no supere los 500 kilometros.
+*
+* Calling arguments: String idOrigen, String idDestino
+**********************************************************************/
     public Stack<Vertex<Escala>> caminoParadas(String idOrigen, String idDestino) throws ParadaOPasoExecption{
         Vertex<Escala> origen = grafoConexo.getVertex(idOrigen);
         Vertex<Escala> destino = grafoConexo.getVertex(idDestino);
@@ -220,6 +319,21 @@ public class Migracion {
         pilaBFS = buscarCamino(idOrigen,idDestino,true,true);
         return pilaBFS;
     }
+  
+/**********************************************************************
+* Method name: mostrarCamino
+*
+* Description of the Method:
+* Genera una cadena de texto con la informacion del camino
+* encontrado, mostrando la escala de origen, las siguientes
+* escalas, la distancia de cada tramo y el numero total
+* de escalas del recorrido.
+* Extrae los vertices de la pila hasta vaciarla.
+* Si el camino es nulo, devuelve un mensaje indicando
+* que no existe dicho camino.
+*
+* Calling arguments: Stack<Vertex<Escala>> camino
+**********************************************************************/
     public String mostrarCamino(Stack<Vertex<Escala>> camino){
         Vertex<Escala> anterior;
         Vertex<Escala> actual;
@@ -242,6 +356,18 @@ public class Migracion {
         }
         return info;
     }
+ 
+/**********************************************************************
+* Method name: buscarTramo
+*
+* Description of the Method:
+* Busca el tramo que conecta dos vertices de un grafo,
+* recorriendo las aristas incidentes en el vertice de origen
+* y comprobando si alguna de ellas conecta con el destino.
+* Devuelve el tramo encontrado o null si no existe.
+*
+* Calling arguments: Graph<Escala,Tramo> grafo, Vertex<Escala> origen, Vertex<Escala> destino
+**********************************************************************/
     public Tramo buscarTramo(Graph<Escala,Tramo> grafo, Vertex<Escala> origen, Vertex<Escala> destino) {
         Iterator<Edge<Tramo>> aristas = grafo.incidentEdges(origen);
         Tramo aristaBuscar=null;
@@ -253,6 +379,19 @@ public class Migracion {
         }
         return aristaBuscar;
     }
+   
+/**********************************************************************
+* Method name: esParadOPaso
+*
+* Description of the Method:
+* Comprueba si una escala tiene un rol correspondiente a
+* una parada o paso, verificando que su rol no sea de
+* cria en Europa ni de invernada en Africa.
+* Devuelve true si cumple la condicion y false en caso
+* contrario.
+*
+* Calling arguments: Vertex<Escala> nodo
+**********************************************************************/
     public boolean esParadOPaso(Vertex<Escala> nodo){
         Rol rolNodo =  nodo.getData().getRol();
         return (rolNodo != Rol.CRIA_EUROPA && rolNodo != Rol.INVERNADA_AFRICA);

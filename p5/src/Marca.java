@@ -12,12 +12,34 @@ import graphsDS_ESI_UCLM_v2.*;
 public class Marca extends Decorator<Escala>{
     private boolean visitado;
     private Vertex<Escala> anterior;
-    public Marca(Escala escala){ // Constructor de la clase
+
+/**********************************************************************
+* Method name: Marca
+*
+* Description of the Method:
+* Constructor que crea un decorador asociado a una escala,
+* inicializando su estado como no visitado y su vertice
+* anterior como nulo.
+*
+* Calling arguments: Escala escala
+**********************************************************************/
+    public Marca(Escala escala){ 
         super(escala);
         visitado=false;
         anterior = null;
 
     }
+
+/**********************************************************************
+* Method name: reiniciar
+*
+* Description of the Method:
+* Restablece los atributos del decorador a su estado inicial,
+* indicando que el vertice no ha sido visitado y eliminando
+* la referencia a su vertice anterior.
+*
+* Calling arguments: void
+**********************************************************************/
     public void reiniciar(){
         visitado=false;
         anterior = null;
