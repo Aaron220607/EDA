@@ -2,7 +2,7 @@
 *
 * Class Name: Marca
 * Author/s name: ABA_BD2_01
-* Class description: Clase con la que se crean y definen 
+* Class description: Clase con la que se crean y definen los atributos de una marca del grafo junto con los de su decorador.
 *
 **********************************************************************
 */
